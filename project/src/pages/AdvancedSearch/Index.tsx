@@ -33,23 +33,20 @@ const AdvancedSearch: React.FC = () => {
     Record<string, string[]>
   >({});
   const [metaData, setMetaData] = useState<any>({
-    dictionary: {},
     industryTree: [],
-    scenarios: [],
-    regions: { street: [], area: [] },
   });
   const [loading, setLoading] = useState<boolean>(true);
 
-  // 初始化数据
+  // 初始化数据 - 仅加载行业树等复杂元数据
   useEffect(() => {
     const fetchMetaData = async () => {
       try {
         const res = await fetch("http://localhost:3001/api/meta/all");
         const json = await res.json();
         if (json.success) {
-          setMetaData(json.data);
-        } else {
-          message.error("加载筛选数据失败");
+          setMetaData({
+            industryTree: json.data.industryTree || []
+          });
         }
       } catch (error) {
         console.error("Fetch meta error", error);
@@ -62,21 +59,7 @@ const AdvancedSearch: React.FC = () => {
 
   // 获取选项数据
   const getOptionsForGroup = (group: FilterGroup) => {
-    if (group.sourceType === "static") return group.options || [];
-    if (group.sourceType === "dictionary") {
-      return (metaData.dictionary[group.sourceKey!] || []).map(
-        (i: any) => i.value,
-      );
-    }
-    if (group.sourceType === "list" && group.sourceKey === "scenario") {
-      return metaData.scenarios.map((s: any) => s.value);
-    }
-    if (group.sourceType === "region") {
-      return (metaData.regions[group.sourceKey!] || []).map(
-        (r: any) => r.value,
-      );
-    }
-    return [];
+    return group.options || [];
   };
 
   const handleFilterChange = (key: string, values: string[]) => {

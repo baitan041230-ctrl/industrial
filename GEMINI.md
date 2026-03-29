@@ -74,11 +74,18 @@ cd project
 
 ## TODO / Roadmap
 
-- 之前 `project/` 前后端代码中的示例数据、调取的 MySQL 数据是过时的，需要根据 `data/` 中的数据重构平台后端、数据库.
+
   - `data/example/数据原型 V1.xml` 中的 **行业分类**，是产业链树谱新的多级标签.
   - `data/example/数据原型 V1.xml` 中的设计既用于企业多维数据，也用于企业多维标签 (用于高级搜索、画像、系统管理等功能).
-  - `data/example/data_example100.xlsx` 中是平台将要内置的很小一部分 (100 条) 企业数据，结构是基于 `data/example/数据原型 V1.xml` 的
+
 - User 已经多次使用 `data/sql/init.sql` 在 MySQL 中反复删建库，并与前后端打通
   - 如果要修改 `data/sql/init.sql`，请保持已有的代码不变，并在此基础上修改 (不要无法实际运行的简洁版，只要完整版)
 - 如果没有明确说**优化前端**，则保持平台前端设计不变.
 - **便于协作与复现**: 便于团队其他成员用最少的时间成本从 Github 复现和开发.
+- 将原来的数据库全部清除，按照`data\example\区域产业链洞察平台数据库设计_数据表_表格.csv`在数据库中重新建库
+- `data\example\前4800家企业数据汇总.xlsx`是最新的数据，已经按照`data\example\区域产业链洞察平台数据库设计_数据表_表格.csv`中设计的数据样式导入新建的数据库
+- `data\example\100家打标结果.xlsx`是包含行业维度标签的100家企业，同样已经导入到数据库中
+- 目前只针对`project\src\pages\IndustryClass`产业分类、`project\src\pages\AdvancedSearch`高级搜索、`project\src\pages\IndustryPortrait\IndustryProfile.tsx`行业画像，这三个页面和其所关联的后端数据接口、数据库进行优化
+- `data\example\4800家企业打标结果.xlsx`是最新的包含行业维度的4800家企业，将其导入到数据库中，替换掉原先的包含行业维度标签的100家企业
+
+

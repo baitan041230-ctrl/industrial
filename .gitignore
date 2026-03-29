@@ -2,7 +2,8 @@
 .env
 .gemini/*
 *.local
-data/sql/*
+data/sql/mysql/*
+论文/*
 # Node.js
 project/node_modules/
 project/dist/
@@ -35,3 +36,4 @@ logs
 *.sln
 *.sw?
 Thumbs.db
+1.txt
